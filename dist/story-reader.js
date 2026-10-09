@@ -112,12 +112,12 @@ export function initStory(main, project, boards, next, {url, assets}) {
   setAuto(false);
   const board = boards[Number(button.dataset.board)];
   art.querySelector('h2').textContent = board.label;
-  artImage.src = assets(board.image);
+  artImage.src = assets(board.fullImage || board.image);
   artImage.alt = board.label;
-  artImage.width = board.width;
-  artImage.height = board.height;
-  artImage.style.setProperty('--art-width',`${board.width}px`);
-  art.querySelector('.original-image').href = assets(board.image);
+  artImage.width = board.fullWidth || board.width;
+  artImage.height = board.fullHeight || board.height;
+  artImage.style.setProperty('--art-width',`${Math.min(board.fullWidth || board.width, 2400)}px`);
+  art.querySelector('.original-image').href = assets(board.fullImage || board.image);
   art.classList.remove('is-fit');
   zoom.textContent = 'Fit to screen';
   art.showModal();
@@ -125,7 +125,7 @@ export function initStory(main, project, boards, next, {url, assets}) {
  }));
  zoom.addEventListener('click',()=>{
   const fit = art.classList.toggle('is-fit');
-  zoom.textContent = fit ? 'Actual size' : 'Fit to screen';
+  zoom.textContent = fit ? 'Read details' : 'Fit to screen';
   artScroll.scrollTo(0,0);
  });
  art.querySelector('.close-art').addEventListener('click',()=>art.close());

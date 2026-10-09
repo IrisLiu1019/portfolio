@@ -16,3 +16,7 @@ Source assets came from the user’s Desktop/web folder. Name, navigation, CV an
 Verified in the browser at 1440, 768, 390 and 320 px: route navigation, image loading, portrait proportions, no unintended horizontal page overflow. Automatic Work movement and pause, home ripple initialization and pointer events, Pollen detail entry and return, CV and email targets checked.
 
 The 33 added boards match every currently supplied non-Pollen source file, including LEGO 05–08 added on 2026-09-29. A Batch of Honesty follows 01, 02, 02-1, 04–13; no source 03 was supplied. Original artwork is preserved in full.
+
+## Asset refresh — 2026-10-09
+
+All 41 case-study boards, six Work thumbnails, the About portrait and both CV pages use the newly supplied Desktop/web exports. Board content has been checked against the user’s corrected numbered filenames and follows their order. Browser images are 3840 px wide; View details loads a separate image up to 7680 px wide without upscaling smaller sources. Images load lazily and the CV previews are lossless WebP at 3000 px wide. The download is the unmodified supplied PDF. Dated asset paths prevent old cached images from being reused.

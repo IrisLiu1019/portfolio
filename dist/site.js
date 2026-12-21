@@ -1,7 +1,9 @@
+import { initAnalytics } from './analytics.js';
 import { projects, projectStories } from './projects.js?v=22';
 import { initStory } from './story-reader.js?v=22';
 import { initWorkRail } from './work-rail.js?v=6';
 import { initWorkRipples } from './work-ripples.js?v=19';
+initAnalytics();
 const base = new URL('.', import.meta.url);
 const version = new URL(import.meta.url).searchParams.get('v');
 const url = path => {
